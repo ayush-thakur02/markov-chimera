@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 //! Train a tiny HMM, sample from it, and decode the sample.
 
-use hmmseq::hmm::{DiscreteHmm, Model};
-use hmmseq::inference::{forward, viterbi};
-use hmmseq::rng::Rng;
+use markov_chimera::hmm::{DiscreteHmm, Model};
+use markov_chimera::inference::{forward, viterbi};
+use markov_chimera::rng::Rng;
 
-fn main() -> hmmseq::Result<()> {
+fn main() -> markov_chimera::Result<()> {
     let mut rng = Rng::seeded(42);
     let model = Model::Discrete(DiscreteHmm::new(
         vec![0.6, 0.4],

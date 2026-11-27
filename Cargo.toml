@@ -1,5 +1,5 @@
 [package]
-name = "hmmseq"
+name = "markov-chimera"
 version = "0.1.0"
 edition = "2021"
 description = "Hidden Markov models with forward-backward, Viterbi, and Baum-Welch in Rust"
@@ -9,11 +9,11 @@ keywords = ["hmm", "sequence-modeling", "viterbi", "machine-learning"]
 categories = ["science", "algorithms"]
 
 [lib]
-name = "hmmseq"
+name = "markov_chimera"
 path = "src/lib.rs"
 
 [[bin]]
-name = "hmmseq"
+name = "markov-chimera"
 path = "src/main.rs"
 
 [[bin]]

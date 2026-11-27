@@ -1,4 +1,4 @@
-# hmmseq algorithm notes
+# markov-chimera algorithm notes
 
 ## 1. Definitions
 

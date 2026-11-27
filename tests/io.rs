@@ -3,15 +3,15 @@
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use hmmseq::hmm::{DiscreteHmm, GaussianHmm, Model};
-use hmmseq::io::{load_model, save_model};
+use markov_chimera::hmm::{DiscreteHmm, GaussianHmm, Model};
+use markov_chimera::io::{load_model, save_model};
 
 fn path(label: &str) -> std::path::PathBuf {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_nanos())
         .unwrap_or(0);
-    std::env::temp_dir().join(format!("hmmseq-{label}-{nanos}.model"))
+    std::env::temp_dir().join(format!("markov-chimera-{label}-{nanos}.model"))
 }
 
 #[test]
@@ -67,7 +67,7 @@ fn gaussian_model_round_trips() {
 #[test]
 fn malformed_models_are_rejected() {
     let path = path("bad");
-    std::fs::write(&path, "hmmseq model v1\nkind discrete\nstates 2\n").unwrap();
+    std::fs::write(&path, "markov-chimera model v1\nkind discrete\nstates 2\n").unwrap();
     assert!(load_model(&path).is_err());
     let _ = std::fs::remove_file(path);
 }

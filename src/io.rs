@@ -8,9 +8,9 @@ use std::path::Path;
 use crate::hmm::{DiscreteHmm, GaussianHmm, Model};
 use crate::{Error, Result};
 
-const HEADER: &str = "hmmseq model v1";
+const HEADER: &str = "markov-chimera model v1";
 
-/// Saves a model in the human-inspectable `hmmseq model v1` format.
+/// Saves a model in the human-inspectable `markov-chimera model v1` format.
 pub fn save_model(path: &Path, model: &Model) -> Result<()> {
     model.validate()?;
     let file = File::create(path).map_err(|error| Error::Io(error.to_string()))?;
@@ -209,7 +209,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .map(|duration| duration.as_nanos())
             .unwrap_or(0);
-        std::env::temp_dir().join(format!("hmmseq-{nanos}.model"))
+        std::env::temp_dir().join(format!("markov-chimera-{nanos}.model"))
     }
 
     #[test]

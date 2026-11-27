@@ -1,4 +1,4 @@
-# hmmseq
+# markov-chimera
 
 Hidden Markov models implemented from scratch in Rust: discrete and diagonal-Gaussian
 emissions, log-space forward-backward, Viterbi decoding, posterior decoding, and
@@ -99,7 +99,7 @@ observations=1 0 3 2 1 2 0 1
 The model is a versioned text file. Example discrete model:
 
 ```text
-hmmseq model v1
+markov-chimera model v1
 kind discrete
 states 2
 symbols 2

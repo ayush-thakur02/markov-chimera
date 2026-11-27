@@ -4,10 +4,10 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use hmmseq::em::{baum_welch, BaumWelchConfig};
-use hmmseq::hmm::{DiscreteHmm, Model};
-use hmmseq::inference::{forward, viterbi};
-use hmmseq::rng::Rng;
+use markov_chimera::em::{baum_welch, BaumWelchConfig};
+use markov_chimera::hmm::{DiscreteHmm, Model};
+use markov_chimera::inference::{forward, viterbi};
+use markov_chimera::rng::Rng;
 
 fn measure<F>(name: &str, length: usize, states: usize, repetitions: usize, mut operation: F)
 where

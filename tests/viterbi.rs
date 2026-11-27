@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 //! Viterbi correctness tests.
 
-use hmmseq::hmm::{DiscreteHmm, Model, Observation};
-use hmmseq::inference::viterbi;
+use markov_chimera::hmm::{DiscreteHmm, Model, Observation};
+use markov_chimera::inference::viterbi;
 
 fn model() -> Model {
     Model::Discrete(

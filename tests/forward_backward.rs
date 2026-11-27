@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 //! Forward-backward and posterior consistency tests.
 
-use hmmseq::hmm::{DiscreteHmm, Model, Observation};
-use hmmseq::inference::{forward, posterior, scaled_forward};
+use markov_chimera::hmm::{DiscreteHmm, Model, Observation};
+use markov_chimera::inference::{forward, posterior, scaled_forward};
 
 fn tiny_model() -> Model {
     Model::Discrete(

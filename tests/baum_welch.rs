@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 //! Baum-Welch behavior tests.
 
-use hmmseq::em::{baum_welch, BaumWelchConfig};
-use hmmseq::hmm::{DiscreteHmm, GaussianHmm, Model, Observation};
-use hmmseq::inference::forward;
-use hmmseq::rng::Rng;
+use markov_chimera::em::{baum_welch, BaumWelchConfig};
+use markov_chimera::hmm::{DiscreteHmm, GaussianHmm, Model, Observation};
+use markov_chimera::inference::forward;
+use markov_chimera::rng::Rng;
 
 fn total_log_likelihood(model: &Model, sequences: &[Vec<Observation>]) -> f64 {
     sequences

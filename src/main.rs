@@ -4,12 +4,12 @@
 use std::collections::HashMap;
 use std::path::Path;
 
-use hmmseq::em::{baum_welch, BaumWelchConfig};
-use hmmseq::hmm::{DiscreteHmm, GaussianHmm, Model, Observation};
-use hmmseq::inference::{forward, viterbi};
-use hmmseq::io::{load_model, save_model};
-use hmmseq::rng::Rng;
-use hmmseq::Result;
+use markov_chimera::em::{baum_welch, BaumWelchConfig};
+use markov_chimera::hmm::{DiscreteHmm, GaussianHmm, Model, Observation};
+use markov_chimera::inference::{forward, viterbi};
+use markov_chimera::io::{load_model, save_model};
+use markov_chimera::rng::Rng;
+use markov_chimera::Result;
 
 fn main() {
     if let Err(error) = run() {
@@ -35,7 +35,7 @@ fn run() -> Result<()> {
             print_usage();
             Ok(())
         }
-        other => Err(hmmseq::Error::input(format!(
+        other => Err(markov_chimera::Error::input(format!(
             "unknown command {other:?}; run with --help"
         ))),
     }
@@ -196,7 +196,7 @@ fn validate_training_inputs(
     iterations: usize,
 ) -> Result<()> {
     if states == 0 || samples == 0 || length == 0 || iterations == 0 {
-        return Err(hmmseq::Error::input(
+        return Err(markov_chimera::Error::input(
             "states, samples, length, and iterations must be positive",
         ));
     }
@@ -206,14 +206,14 @@ fn validate_training_inputs(
 fn load_required_model(options: &HashMap<String, String>) -> Result<Model> {
     let path = options
         .get("--model")
-        .ok_or_else(|| hmmseq::Error::input("--model PATH is required"))?;
+        .ok_or_else(|| markov_chimera::Error::input("--model PATH is required"))?;
     load_model(Path::new(path.as_str()))
 }
 
 fn required_sequence(options: &HashMap<String, String>) -> Result<&String> {
     options
         .get("--sequence")
-        .ok_or_else(|| hmmseq::Error::input("--sequence is required"))
+        .ok_or_else(|| markov_chimera::Error::input("--sequence is required"))
 }
 
 fn parse_sequence(kind: &str, raw: &str) -> Result<Vec<Observation>> {
@@ -224,7 +224,7 @@ fn parse_sequence(kind: &str, raw: &str) -> Result<Vec<Observation>> {
                 token
                     .parse::<usize>()
                     .map(Observation::Discrete)
-                    .map_err(|_| hmmseq::Error::input("discrete symbols must be integers"))
+                    .map_err(|_| markov_chimera::Error::input("discrete symbols must be integers"))
             })
             .collect(),
         "gaussian" => {
@@ -239,7 +239,7 @@ fn parse_sequence(kind: &str, raw: &str) -> Result<Vec<Observation>> {
                     .filter(|token| !token.is_empty())
                     .map(|token| {
                         token.parse::<f64>().map_err(|_| {
-                            hmmseq::Error::input("gaussian observations must be numeric")
+                            markov_chimera::Error::input("gaussian observations must be numeric")
                         })
                     })
                     .collect::<Result<Vec<f64>>>()?;
@@ -247,7 +247,7 @@ fn parse_sequence(kind: &str, raw: &str) -> Result<Vec<Observation>> {
             }
             Ok(observations)
         }
-        other => Err(hmmseq::Error::input(format!(
+        other => Err(markov_chimera::Error::input(format!(
             "unknown model kind {other:?}"
         ))),
     }
@@ -275,7 +275,7 @@ fn usize_option(
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| hmmseq::Error::input(format!("{name} must be an integer"))),
+            .map_err(|_| markov_chimera::Error::input(format!("{name} must be an integer"))),
         None => Ok(default),
     }
 }
@@ -284,7 +284,7 @@ fn u64_option(options: &HashMap<String, String>, name: &str, default: u64) -> Re
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| hmmseq::Error::input(format!("{name} must be an integer"))),
+            .map_err(|_| markov_chimera::Error::input(format!("{name} must be an integer"))),
         None => Ok(default),
     }
 }
@@ -293,7 +293,7 @@ fn f64_option(options: &HashMap<String, String>, name: &str, default: f64) -> Re
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| hmmseq::Error::input(format!("{name} must be numeric"))),
+            .map_err(|_| markov_chimera::Error::input(format!("{name} must be numeric"))),
         None => Ok(default),
     }
 }
@@ -301,10 +301,10 @@ fn f64_option(options: &HashMap<String, String>, name: &str, default: f64) -> Re
 fn print_usage() {
     println!(
         "\
-hmmseq — hidden Markov models for sequence labeling
+markov-chimera — hidden Markov models for sequence labeling
 
 USAGE:
-  hmmseq <command> [options]
+  markov-chimera <command> [options]
 
 COMMANDS:
   train-discrete   Fit a discrete HMM with Baum-Welch on synthetic data
@@ -332,8 +332,8 @@ MODEL OPTIONS:
                    Gaussian: semicolon-separated vectors, e.g. \"1,2;3,4\"
 
 EXAMPLES:
-  hmmseq train-discrete --states 3 --symbols 4 --samples 8 --length 40 --out hmm.txt
-  hmmseq decode --model hmm.txt --sequence \"0 1 2 3\"
-  hmmseq sample --model hmm.txt --length 12 --seed 3"
+  markov-chimera train-discrete --states 3 --symbols 4 --samples 8 --length 40 --out hmm.txt
+  markov-chimera decode --model hmm.txt --sequence \"0 1 2 3\"
+  markov-chimera sample --model hmm.txt --length 12 --seed 3"
     );
 }
