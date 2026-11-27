@@ -1,0 +1,6 @@
+/target/
+**/*.rs.bk
+*.model
+results/
+.DS_Store
+.env

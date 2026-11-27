@@ -1,0 +1,25 @@
+[package]
+name = "hmmseq"
+version = "0.1.0"
+edition = "2021"
+description = "Hidden Markov models with forward-backward, Viterbi, and Baum-Welch in Rust"
+license = "MIT"
+readme = "README.md"
+keywords = ["hmm", "sequence-modeling", "viterbi", "machine-learning"]
+categories = ["science", "algorithms"]
+
+[lib]
+name = "hmmseq"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hmmseq"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench"
+path = "benches/bench.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
